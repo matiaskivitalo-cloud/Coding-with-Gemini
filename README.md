@@ -18,3 +18,7 @@ Open `http://localhost:5173`. Runs completely locally with zero external API key
 - **Dissection & Cross-Section Controls:** Independently toggle all 8 anatomical systems, adjust outer-layer opacity, peel dissection layers (`Level 1–4`), and slice through the model live using a `THREE.Plane` cross-section (`Axial / Sagittal / Coronal`).
 - **Floating Draggable Pop-Up Cards:** Click any 3D structure or search result to spawn multiple simultaneous glassmorphic info cards tethered to 3D hotspots by 60fps SVG leader lines.
 - **Study Tools (`localStorage`):** 3D Click-to-Identify **Quiz Mode** with score/streak tracking, system-filterable **Flashcards**, and structure-linked **Notes & Bookmarks**.
+
+---
+
+*Co-authored by Gemini.*
