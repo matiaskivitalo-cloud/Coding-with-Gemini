@@ -24,5 +24,17 @@ python vault_lint.py --vault /path/to/AI-Memory
 python -m pytest -v
 ```
 
+### `sys_snap.py`
+A stdlib-only Python 3 CLI tool that collects a Windows hardware and network snapshot (CPU, GPU with 64-bit VRAM detection, RAM, local drives, and active network adapter + `1.1.1.1` ping latency).
+
+**Usage:**
+```bash
+# Markdown snapshot
+python sys_snap.py --markdown
+
+# JSON snapshot
+python sys_snap.py --json
+```
+
 ## Notes
 - Code, tests, and documentation in this repository are built with AI assistance as part of hands-on learning and experimentation.
