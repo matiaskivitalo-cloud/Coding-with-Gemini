@@ -36,5 +36,26 @@ python sys_snap.py --markdown
 python sys_snap.py --json
 ```
 
+### `surgery/` — Pocket Surgeon: Trauma Shift
+A zero-dependency 2D arcade surgery game built with HTML5 Canvas, CSS, modular ES6 JavaScript, and procedural Web Audio across 4 escalating trauma cases (`Swab`, `Scalpel`, `Tweezers`, `Suture`, and emergency `Bio-Gel`).
+
+**Usage:**
+```bash
+cd surgery
+python -m http.server 8000
+```
+Open `http://localhost:8000` in your browser. See [`surgery/README.md`](surgery/README.md) for controls and details.
+
+### `ANATOMY/` — 3D Anatomia (Interactive 3D Local Anatomy Explorer)
+A bilingual (**Finnish / English + Latin**) dark-mode 3D medical anatomy atlas covering 825 interactive structures (206 bones, 600 muscles, and 18 core organ/vessel structures), built with React, TypeScript, Vite, Three.js, Tailwind CSS, and Zustand.
+
+**Usage:**
+```bash
+cd ANATOMY
+npm install
+npm run dev
+```
+Open `http://localhost:5173`. See [`ANATOMY/README.md`](ANATOMY/README.md) for full feature documentation.
+
 ## Notes
 - Code, tests, and documentation in this repository are built with AI assistance as part of hands-on learning and experimentation.
