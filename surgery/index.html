@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Surgeon: Trauma Shift — 2D Surgery Game</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="hud-widget stability-widget">
+        <div id="case-selector" class="case-selector" role="tablist" aria-label="Surgical Cases">
+          <button class="case-pill active" data-case="0" type="button">C1 <span class="case-stars" data-case-stars="0"></span></button>
+          <button class="case-pill" data-case="1" type="button">C2 <span class="case-stars" data-case-stars="1"></span></button>
+          <button class="case-pill" data-case="2" type="button">C3 <span class="case-stars" data-case-stars="2"></span></button>
+          <button class="case-pill" data-case="3" type="button">C4 <span class="case-stars" data-case-stars="3"></span></button>
+        </div>
+        <div class="stability-header">
+          <span class="hud-label">STABILITY</span>
+          <span id="bleed-alert" class="bleed-alert hidden">BLEED!</span>
+          <span id="stability-value" class="stability-value">100%</span>
+        </div>
+        <div class="stability-track" role="progressbar" aria-label="Patient Stability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div id="stability-fill" class="stability-fill ok" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div class="hud-widget ecg-widget">
+        <canvas id="ecg-canvas" width="168" height="42" aria-label="ECG Monitor"></canvas>
+        <div class="bpm-readout"><span class="bpm-heart">♥</span><span id="bpm-value">72</span><small>BPM</small></div>
+      </div>
+
+      <div class="hud-widget step-widget">
+        <div class="step-top-row">
+          <span id="case-title" class="case-title">Case 1: Appendiceal Shard</span>
+          <span id="step-badge" class="step-badge">STEP 1 / 4</span>
+          <div class="step-pipeline">
+            <span class="pipe-step active" data-step="1">1.Swab</span>
+            <span class="pipe-step" data-step="2">2.Cut</span>
+            <span class="pipe-step" data-step="3">3.Extract</span>
+            <span class="pipe-step" data-step="4">4.Stitch</span>
+          </div>
+        </div>
+        <span id="step-instruction" class="step-instruction">Disinfect: Wipe all germ clusters with Swab</span>
+      </div>
+
+      <div class="hud-widget controls-widget">
+        <div class="score-box">
+          <span class="hud-label">SCORE</span>
+          <div class="score-row">
+            <span id="score-value" class="score-value">0</span>
+            <span id="combo-badge" class="combo-badge">x1</span>
+          </div>
+        </div>
+        <div id="timer-value" class="timer-value" aria-label="Remaining Time">60.0s</div>
+        <button id="btn-mute" class="mute-btn" type="button" aria-label="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas" width="800" height="520"></canvas>
+        <div id="damage-flash" class="damage-flash" aria-hidden="true"></div>
+        <div id="toast-hint" class="toast-hint hidden" role="status" aria-live="polite"></div>
+
+        <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <div class="result-card">
+            <div id="result-grade" class="result-grade grade-s">S</div>
+            <h2 id="result-title">Surgery Successful</h2>
+            <p id="result-subtitle" class="result-subtitle"></p>
+
+            <div id="star-rating" class="star-rating" data-stars="0" aria-label="Star Rating">
+              <span class="star" data-index="1">★</span>
+              <span class="star" data-index="2">★</span>
+              <span class="star" data-index="3">★</span>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-label">Score</span>
+                <span id="final-score" class="stat-value">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Stability</span>
+                <span id="final-stability" class="stat-value">100%</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Time</span>
+                <span id="final-time" class="stat-value">0.0s</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Mistakes</span>
+                <span id="final-mistakes" class="stat-value">0</span>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button id="btn-play-again" class="play-again-btn secondary" type="button">Play Again</button>
+              <button id="btn-next-case" class="play-again-btn primary" type="button">Next Case →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="tool-tray" aria-label="Surgical Tools">
+      <button id="tool-swab" class="tool-btn active" data-tool="swab" type="button" aria-pressed="true">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 25L20.5 11.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="23.5" cy="8.5" rx="4.6" ry="3.3" transform="rotate(-45 23.5 8.5)" fill="currentColor" opacity="0.92"/>
+            <circle cx="6.5" cy="25.5" r="1.8" fill="currentColor" opacity="0.5"/>
+          </svg>
+        </span>
+        <span class="tool-name">Swab</span>
+        <kbd>1</kbd>
+      </button>
+
+      <button id="tool-scalpel" class="tool-btn" data-tool="scalpel" type="button" aria-pressed="false">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.5 25.5L17.5 14.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M10 22L11.5 20.5M13 19L14.5 17.5" stroke="#0b131e" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+            <path d="M17.5 14.5L26.5 5.5C27.2 8.8 25.6 12.8 21.8 15.6L19.2 16.2L17.5 14.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="tool-name">Scalpel</span>
+        <kbd>2</kbd>
+      </button>
+
+      <button id="tool-tweezers" class="tool-btn" data-tool="tweezers" type="button" aria-pressed="false">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 25L21 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M9 26L25.5 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M6.5 25.4C7.2 26.3 8.4 26.5 9.3 25.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="tool-name">Tweezers</span>
+        <kbd>3</kbd>
+      </button>
+
+      <button id="tool-suture" class="tool-btn" data-tool="suture" type="button" aria-pressed="false">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23 7C17 7 11 13 11 20C11 22.5 12.2 24.2 14 25" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M23 7L26 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 25C16.5 26 20 24.5 22 21.5C23.5 19.2 26 19.5 27 21.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="tool-name">Suture</span>
+        <kbd>4</kbd>
+      </button>
+
+      <button id="tool-gel" class="tool-btn tool-gel" data-tool="gel" type="button" aria-pressed="false">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.5 5.5L26.5 9.5M24.5 7.5L21 11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <rect x="14.2" y="9.8" width="6.2" height="11.5" rx="1.6" transform="rotate(45 14.2 9.8)" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.22"/>
+            <path d="M11 21L7.8 24.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M6.2 23.8C6.2 23.8 4 25.8 4 27.3C4 28.5 5 29.5 6.2 29.5C7.4 29.5 8.4 28.5 8.4 27.3C8.4 25.8 6.2 23.8 6.2 23.8Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="tool-name">Bio-Gel</span>
+        <span id="gel-count" class="gel-count">2</span>
+        <kbd>5</kbd>
+      </button>
+    </footer>
+  </div>
+</body>
+</html>
