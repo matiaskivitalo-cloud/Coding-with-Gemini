@@ -74,6 +74,94 @@ module DrinkAnimator {
         }
     }
 
+    function scaleColor(hex as Number, factor as Float) as Number {
+        var f = factor;
+        if (f < 0.0f) {
+            f = 0.0f;
+        } else if (f > 1.0f) {
+            f = 1.0f;
+        }
+        var r = (((hex >> 16) & 0xFF) * f).toNumber();
+        var g = (((hex >> 8) & 0xFF) * f).toNumber();
+        var b = ((hex & 0xFF) * f).toNumber();
+        if (r > 255) { r = 255; }
+        if (g > 255) { g = 255; }
+        if (b > 255) { b = 255; }
+        return (r << 16) | (g << 8) | b;
+    }
+
+    function getAnimationBgBaseColor(animIndex as Number) as Number {
+        switch (animIndex) {
+            case 0: return 0x4A2800; // Beer Mug
+            case 1: return 0x451238; // Champagne Flutes
+            case 2: return 0x0A1B4D; // Neon Martini
+            case 3: return 0x44001A; // Red Wine Swirl
+            case 4: return 0x4D1608; // Tropical Sunset
+            case 5: return 0x002B4D; // Shot Slam
+            case 6: return 0x451D00; // Whiskey Rocks
+            case 7: return 0x1C3D00; // Fizzy Cider Burst
+            case 8: return 0x003D33; // Margarita Splash
+            case 9: return 0x2E0052; // Party Goblet & Confetti
+            default: return 0x003D33;
+        }
+    }
+
+    function getAnimationBgHaloColor(animIndex as Number) as Number {
+        switch (animIndex) {
+            case 0: return 0x7A4400; // Beer Mug
+            case 1: return 0x70225A; // Champagne Flutes
+            case 2: return 0x163680; // Neon Martini
+            case 3: return 0x750830; // Red Wine Swirl
+            case 4: return 0x802814; // Tropical Sunset
+            case 5: return 0x004C80; // Shot Slam
+            case 6: return 0x733500; // Whiskey Rocks
+            case 7: return 0x326600; // Fizzy Cider Burst
+            case 8: return 0x006B59; // Margarita Splash
+            case 9: return 0x52088A; // Party Goblet & Confetti
+            default: return 0x006B59;
+        }
+    }
+
+    function drawAnimatedBackground(dc as Graphics.Dc, animIndex as Number, progress as Float) as Void {
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
+        var t = progress;
+        if (t < 0.0f) {
+            t = 0.0f;
+        } else if (t > 1.0f) {
+            t = 1.0f;
+        }
+
+        var env = 1.0f;
+        if (t < 0.15f) {
+            env = t / 0.15f;
+        } else if (t > 0.75f) {
+            env = (1.0f - t) / 0.25f;
+        } else {
+            env = 0.90f + 0.10f * Math.sin((t - 0.15f) * Math.PI * 6.0f).toFloat();
+        }
+
+        var bgColor = scaleColor(getAnimationBgBaseColor(animIndex), env);
+        dc.setColor(bgColor, bgColor);
+        dc.clear();
+
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var cx = w / 2;
+        var cy = (h * 0.50f).toNumber();
+
+        var haloColor = scaleColor(getAnimationBgHaloColor(animIndex), env);
+        dc.setColor(haloColor, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx, cy, (w * 0.38f).toNumber());
+
+        var ringColor = scaleColor(getAnimationAccentColor(animIndex), env * 0.85f);
+        dc.setColor(ringColor, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(6);
+        dc.drawCircle(cx, h / 2, (w / 2) - 4);
+        dc.setPenWidth(1);
+    }
+
     function drawAnimation(dc as Graphics.Dc, animIndex as Number, progress as Float) as Void {
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
