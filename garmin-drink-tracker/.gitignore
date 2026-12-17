@@ -1,12 +1,20 @@
-# Secrets & local environment
+# Secrets, developer keys & local environment
 .env
 .env.*
 !.env.example
+*.der
+*.pem
+*.p12
+*.keystore
 
-# Build & output artifacts
+# Connect IQ build & output artifacts
 bin/
 build/
 dist/
+*.prg
+*.prg.debug.xml
+*.iq
+mir/
 
 # Caches & virtual environments
 __pycache__/
