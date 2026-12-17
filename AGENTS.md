@@ -12,6 +12,7 @@ This repository (`GEMINIAITESTS` / `Coding-with-Gemini`) hosts stdlib-only Pytho
 ## Repository Layout
 - `vault_lint.py` — Obsidian `AI-Memory` vault linter CLI.
 - `sys_snap.py` — Windows hardware and network snapshot CLI.
+- `garmin-drink-tracker/` — Sub-project for **Garmin Drink Tracker** (minimal scaffold).
 - `tests/test_vault_lint.py` — `pytest` unit tests using `tmp_path` fixtures.
 - `tests/test_sys_snap.py` — `pytest` unit tests mocking PowerShell CIM and `ping` outputs.
 

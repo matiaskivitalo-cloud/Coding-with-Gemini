@@ -36,5 +36,8 @@ python sys_snap.py --markdown
 python sys_snap.py --json
 ```
 
+### `garmin-drink-tracker/`
+Sub-project scaffold for **Garmin Drink Tracker** (see [`garmin-drink-tracker/README.md`](garmin-drink-tracker/README.md)).
+
 ## Notes
 - Code, tests, and documentation in this repository are built with AI assistance as part of hands-on learning and experimentation.
